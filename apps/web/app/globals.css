@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ──────────────────────────────────────────────────────────── */
+:root {
+  /* Colors */
+  --color-bg: #0F0E0D;
+  --color-surface: #1A1917;
+  --color-surface-raised: #232220;
+  --color-border: #2E2C2A;
+  --color-border-subtle: #242220;
+
+  --color-orange: #E8693C;
+  --color-orange-hover: #D45A2E;
+  --color-orange-muted: #3D2418;
+  --color-orange-text: #FDF5F0;
+
+  --color-gold: #C9922A;
+  --color-gold-muted: #2E2210;
+
+  --color-text-primary: #F5F0EA;
+  --color-text-secondary: #9E9A94;
+  --color-text-tertiary: #615E59;
+  --color-text-surface: #C8C3BC;
+
+  --color-success: #4A8C5C;
+  --color-success-muted: #1A2E20;
+  --color-success-border: #2A4030;
+  --color-warning: #C9922A;
+  --color-warning-muted: #2A2210;
+  --color-warning-border: #3A3010;
+  --color-error: #C44B3A;
+  --color-error-muted: #2E1A18;
+  --color-error-border: #3E2A28;
+  --color-info: #4A7FA5;
+  --color-info-muted: #1A2432;
+  --color-info-border: #2A3442;
+
+  /* Typography families */
+  --font-ui: var(--font-inter), 'Inter', sans-serif;
+  --font-display: var(--font-fraunces), 'Fraunces', serif;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', monospace;
+
+  /* Motion */
+  --duration-micro: 80ms;
+  --duration-default: 180ms;
+  --duration-enter: 280ms;
+  --ease-default: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ─── Tailwind Theme Extension ───────────────────────────────────────────────── */
+@theme {
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Colors (also available as Tailwind utilities) */
+  --color-bg: #0F0E0D;
+  --color-surface: #1A1917;
+  --color-surface-raised: #232220;
+  --color-border: #2E2C2A;
+  --color-border-subtle: #242220;
+  --color-orange: #E8693C;
+  --color-orange-hover: #D45A2E;
+  --color-orange-muted: #3D2418;
+  --color-orange-text: #FDF5F0;
+  --color-gold: #C9922A;
+  --color-gold-muted: #2E2210;
+  --color-text-primary: #F5F0EA;
+  --color-text-secondary: #9E9A94;
+  --color-text-tertiary: #615E59;
+  --color-text-surface: #C8C3BC;
+  --color-success: #4A8C5C;
+  --color-success-muted: #1A2E20;
+  --color-success-border: #2A4030;
+  --color-warning: #C9922A;
+  --color-warning-muted: #2A2210;
+  --color-warning-border: #3A3010;
+  --color-error: #C44B3A;
+  --color-error-muted: #2E1A18;
+  --color-error-border: #3E2A28;
+  --color-info: #4A7FA5;
+  --color-info-muted: #1A2432;
+  --color-info-border: #2A3442;
+}
+
+/* ─── Typography Utilities ───────────────────────────────────────────────────── */
+.text-display {
+  font-size: 52px;
+  font-weight: 300;
+  font-family: var(--font-display);
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.text-h1 {
+  font-size: 32px;
+  font-weight: 500;
+  font-family: var(--font-ui);
+  line-height: 1.25;
+}
+
+.text-h2 {
+  font-size: 22px;
+  font-weight: 500;
+  font-family: var(--font-ui);
+  line-height: 1.3;
+}
+
+.text-h3 {
+  font-size: 16px;
+  font-weight: 500;
+  font-family: var(--font-ui);
+  line-height: 1.4;
+}
+
+.text-body {
+  font-size: 15px;
+  font-weight: 400;
+  font-family: var(--font-ui);
+  line-height: 1.65;
+}
+
+.text-small {
+  font-size: 13px;
+  font-weight: 400;
+  font-family: var(--font-ui);
+  line-height: 1.5;
+}
+
+.text-label {
+  font-size: 11px;
+  font-weight: 500;
+  font-family: var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.text-mono {
+  font-size: 14px;
+  font-family: var(--font-mono);
+  line-height: 1.5;
+}
+
+/* ─── Global Base ────────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+}
+
+/* ─── Focus ring ─────────────────────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes dash-march {
+    to { stroke-dashoffset: -24; }
+  }
+
+  @keyframes progress-sweep {
+    0% { left: -40%; width: 40%; }
+    50% { left: 40%; width: 60%; }
+    100% { left: 100%; width: 40%; }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes step-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes quantity-wipe {
+    0% { clip-path: inset(0 0 100% 0); }
+    100% { clip-path: inset(0 0 0% 0); }
+  }
+
+  @keyframes pulse-shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 800ms linear infinite;
+}
+
+.animate-progress-sweep {
+  animation: progress-sweep 1.6s var(--ease-default) infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up var(--duration-enter) var(--ease-default) both;
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.animate-quantity-wipe {
+  animation: quantity-wipe 60ms var(--ease-exit) both;
+}

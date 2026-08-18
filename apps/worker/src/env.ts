@@ -20,7 +20,7 @@ if (!parsed.success) {
   const issues = parsed.error.issues
     .map((i) => `  - ${i.path.join(".")}: ${i.message}`)
     .join("\n");
-  throw new Error(`❌ Invalid environment variables:\n${issues}`);
+  throw new Error(`Invalid environment variables:\n${issues}`);
 }
 
 export const env = parsed.data;
